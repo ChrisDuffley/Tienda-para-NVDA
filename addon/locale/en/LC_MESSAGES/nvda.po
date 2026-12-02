@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: TiendaNVDA 2026.05.20\n"
 "Report-Msgid-Bugs-To: nvda-translations@groups.io\n"
-"POT-Creation-Date: 2026-12-02 01:14-0500\n"
+"POT-Creation-Date: 2026-12-02 01:32-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1346,6 +1346,145 @@ msgstr "Turkish"
 #: addon/globalPlugins/TiendaNVDA/ajustes.py:190
 msgid "Ucraniano"
 msgstr "Ukrainian"
+
+#. Translators: Spoken when the add-on's translations and documentation have
+#. been updated
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:83
+msgid ""
+"Recursos del complemento actualizados. Reinicie NVDA para aplicar todos los "
+"cambios."
+msgstr "Add-on resources updated. Restart NVDA to apply all changes."
+
+#. Translators: Message when the add-on's translations and documentation are
+#. already up to date
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:85
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1022
+msgid "Los recursos ya están actualizados."
+msgstr "Resources are already up to date."
+
+#. Translators: Spoken when updating the add-on's translations and
+#. documentation fails
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:87
+msgid "Error al actualizar los recursos del complemento."
+msgstr "Error updating add-on resources."
+
+#. Translators: Spoken while checking for updates to the add-on's translations
+#. and documentation
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:89
+msgid "Comprobando actualizaciones de recursos..."
+msgstr "Checking for resource updates..."
+
+#. Translators: Name of the submenu in the NVDA Tools menu for updating add-on
+#. resources
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:862
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:872
+msgid "Actualizar recursos del complemento"
+msgstr "Update add-on resources"
+
+#. Translators: Help text for the submenu that updates add-on resources
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:874
+msgid "Opciones para actualizar los recursos del complemento"
+msgstr "Options for updating add-on resources"
+
+#. Translators: Help text for the menu item that updates one add-on's
+#. resources;
+#. {} is replaced with the add-on name
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:888
+msgid "Actualizar recursos de {}"
+msgstr "Update resources for {}"
+
+#. Translators: Title of the progress dialog while updating add-on resources
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:911
+msgid "Actualizando recursos"
+msgstr "Updating resources"
+
+#. Translators: Initial message in the resource update progress dialog
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:913
+msgid "Preparando actualización..."
+msgstr "Preparing update..."
+
+#. Translators: Progress message while downloading resources; {} is the
+#. percentage
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:951
+msgid "Descargando recursos... {}%"
+msgstr "Downloading resources... {}%"
+
+#. Translators: Progress message while installing updated translations
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:955
+msgid "Instalando traducciones..."
+msgstr "Installing translations..."
+
+#. Translators: Progress message while installing updated documentation
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:958
+msgid "Instalando documentación..."
+msgstr "Installing documentation..."
+
+#. Translators: Progress message while checking for resource updates
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:961
+msgid "Comprobando actualizaciones..."
+msgstr "Checking for updates..."
+
+#. Translators: Result of a resource update; {} is the number of files updated
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1000
+msgid "Se actualizaron {} archivos.\n"
+msgstr "{} files updated.\n"
+
+#. Translators: List of updated languages; {} is a comma-separated list
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1003
+msgid "Idiomas: {}\n"
+msgstr "Languages: {}\n"
+
+#. Translators: List of updated documentation; {} is a comma-separated list
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1006
+msgid "Documentación: {}\n"
+msgstr "Documentation: {}\n"
+
+#. Translators: Appended to the resource update result
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1008
+msgid ""
+"\n"
+"Reinicie NVDA para aplicar todos los cambios."
+msgstr ""
+"\n"
+"Restart NVDA to apply all changes."
+
+#. Translators: Title of the message shown when a resource update finishes
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1014
+msgid "Actualización completada"
+msgstr "Update complete"
+
+#. Translators: Title of the message shown when no resource updates were
+#. needed
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1024
+msgid "Sin cambios"
+msgstr "No changes"
+
+#. Translators: Shown when a resource update found nothing or could not
+#. connect
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1031
+msgid "No se encontraron actualizaciones o hubo un error de conexión."
+msgstr "No updates were found, or there was a connection error."
+
+#. Translators: Title of the resource update result message
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1033
+msgid "Actualización"
+msgstr "Update"
+
+#. Translators: Shown when a resource update fails; {} is the error message
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1059
+msgid ""
+"Error al actualizar recursos:\n"
+"\n"
+"{}"
+msgstr ""
+"Error updating resources:\n"
+"\n"
+"{}"
+
+#. Translators: Title of the resource update error message
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1061
+msgid "Error de actualización"
+msgstr "Update error"
 
 #: addon/globalPlugins/TiendaNVDA/addon_manager.py:162
 msgid "El complemento está instalado y activo."

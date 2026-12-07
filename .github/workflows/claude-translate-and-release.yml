@@ -59,6 +59,9 @@ jobs:
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      - name: List text not marked for translation
+        run: python3 -I fork/.github/scripts/find_hardcoded_strings.py upstream/addon > "$RUNNER_TEMP/candidates.txt"
+
       - name: Translate with Claude
         uses: anthropics/claude-code-action@v1
         with:
@@ -75,13 +78,15 @@ jobs:
             Do not commit, push, build, tag or release anything, and do not touch any other file in fork/. Later workflow steps do that.
             polib, scons and gettext are installed.
 
-            1. Make hardcoded strings translatable, in upstream/ only.
-               a. Search every .py file under upstream/addon for user-facing text not wrapped in _(): text spoken with ui.message, message boxes, dialog titles and labels, progress-dialog messages, menu item names and help text, button labels, file dialog wildcards, list entries shown to the user, exception text that is shown to the user, and default message values in settings dictionaries (for example the "mensaje_..." keys in actualizadorRecursos.py). Skip log messages, exceptions that are only logged, internal identifiers, config specs, regular expressions, HTTP headers, comparisons against data values, docstrings and comments.
-               b. Wrap each one in _(). Turn f-strings into _("text {}").format(value) so the msgid is fixed. If the same text is compared against a menu label elsewhere, wrap the comparison too so they stay equal.
-               c. Reuse an msgid that already exists in fork/addon/locale/en/LC_MESSAGES/nvda.po wherever one fits, keeping newlines inside the string exactly as that msgid has them, so existing translations keep applying. Known examples: "Se actualizaron {} archivos.\n", "Idiomas: {}\n", "Documentación: {}\n" and "\nReinicie NVDA para aplicar todos los cambios.".
-               d. Put a "# Translators:" comment directly above each wrapped string, saying where it appears and what each {} means.
-               e. If a module lacks addonHandler.initTranslation(), add it inside the module's NVDA import block. Where that block has a fallback for running outside NVDA, define a fallback _ there that returns the text unchanged.
-               f. Run python3 -m py_compile on every edited file.
+            1. Make every hardcoded user-facing string translatable, in upstream/ only. Miss nothing: a string left unmarked stays in Spanish for English users.
+               a. ${{ runner.temp }}/candidates.txt lists every string literal in upstream/addon's Python files that is not inside _(), ngettext() or pgettext(), not a log call's argument and not a docstring, one per line as file:line: 'text'. Pieces of f-strings appear separately. Go through every line of that list. Also search the code yourself for anything the list could miss, such as text built by joining strings, and include it.
+               b. For each candidate, decide whether a user can ever see or hear it: spoken with ui.message or speech, shown in a message box, dialog, title, label, button, menu or menu help text, list, status or progress message, file dialog wildcard, release or settings text, or a default message in a settings dictionary (such as the "mensaje_..." keys in actualizadorRecursos.py). Exception messages count as user-facing when anything that catches them shows str(e) or the exception to the user, so trace where each exception goes before deciding; for example, actualizadorRecursos.py passes exceptions to an error callback that shows them in a message box. When you are unsure, treat it as user-facing.
+                  Leave unmarked only text a user can never see or hear: log messages, exceptions that are only logged or discarded, internal identifiers and dictionary keys, config specs, URLs, regular expressions, HTTP headers, file names, and comparisons against data values.
+               c. Wrap each user-facing one in _(). Turn f-strings into _("text {}").format(value) so the msgid is fixed. If the same text is compared against a menu label elsewhere, wrap the comparison too so they stay equal.
+               d. Reuse an msgid that already exists in fork/addon/locale/en/LC_MESSAGES/nvda.po wherever one fits, keeping newlines inside the string exactly as that msgid has them, so existing translations keep applying. Known examples: "Se actualizaron {} archivos.\n", "Idiomas: {}\n", "Documentación: {}\n" and "\nReinicie NVDA para aplicar todos los cambios.".
+               e. Put a "# Translators:" comment directly above each wrapped string, saying where it appears and what each {} means.
+               f. If a module lacks addonHandler.initTranslation(), add it inside the module's NVDA import block. Where that block has a fallback for running outside NVDA, define a fallback _ there that returns the text unchanged.
+               g. Run python3 -m py_compile on every edited file, then run python3 -I fork/.github/scripts/find_hardcoded_strings.py upstream/addon again and confirm that every line it still prints is one you deliberately left unmarked.
                If upstream already wraps a string itself, use upstream's version.
 
             2. In upstream/, run "scons pot" to produce TiendaNVDA.pot.
@@ -93,7 +98,7 @@ jobs:
 
             5. Run msgfmt --check on the .po and fix any errors. Warnings about default header values can be ignored.
 
-            6. Write a plain-text report to ${{ runner.temp }}/report.md for the release notes. The maintainer is blind and uses a screen reader: no tables and nothing that only makes sense visually. Include how many strings were kept, added, removed, translated and fixed; each string step 1 made translatable, with its file and English translation; and each fixed string with its old and new text. If anything failed, say which step and what the error was.
+            6. Write a plain-text report to ${{ runner.temp }}/report.md for the release notes. The maintainer is blind and uses a screen reader: no tables and nothing that only makes sense visually. Include how many strings were kept, added, removed, translated and fixed; each string step 1 made translatable, with its file and English translation; each candidate step 1 left unmarked, grouped by reason, with one short sentence saying why users never see that group; and each fixed string with its old and new text. If anything failed, say which step and what the error was.
 
       - name: Check translation
         id: check
@@ -174,3 +179,13 @@ jobs:
         if: always()
         run: |
           if [ -s "$RUNNER_TEMP/report.md" ]; then cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          {
+            echo
+            echo "## Text still not marked for translation"
+            echo
+            echo "Every string literal the scanner found that is still not marked for translation after Claude's changes. Claude's report above says why each was left."
+            echo
+            echo '```'
+            python3 -I fork/.github/scripts/find_hardcoded_strings.py upstream/addon 2>&1 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

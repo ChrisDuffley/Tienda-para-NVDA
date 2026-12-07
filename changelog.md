@@ -1,3 +1,4 @@
-## Versión 2026.05.10
+## Versión 2026.05.20
 
-* Agregado idioma turco.
+*Corregido  el actualizador silencioso de idiomas del complemento (en fase beta)
+Agregadas las mejoras de Javi Dominguez (PR #1 y #2)

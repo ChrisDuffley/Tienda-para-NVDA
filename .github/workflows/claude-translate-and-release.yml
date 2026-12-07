@@ -1,0 +1,176 @@
+name: Claude English translation and release
+
+# Weekly English translation of hxebolax/Tienda-para-NVDA, done by Claude.
+# Claude only wraps hardcoded strings and translates. Plain steps build,
+# commit and release, using this repository's own token.
+
+on:
+  schedule:
+    # Thursdays 23:30 UTC (6:30 PM Eastern in winter, 7:30 PM in summer).
+    - cron: "30 23 * * 4"
+  workflow_dispatch:
+    inputs:
+      force_release:
+        description: "Release even if no translation changed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: english-translation
+  cancel-in-progress: false
+
+jobs:
+  translate-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out fork
+        uses: actions/checkout@v5
+        with:
+          path: fork
+
+      - name: Check out upstream source
+        uses: actions/checkout@v5
+        with:
+          repository: hxebolax/Tienda-para-NVDA
+          path: upstream
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install tools
+        run: |
+          pip install --quiet polib scons markdown
+          sudo apt-get install -y --no-install-recommends gettext
+
+      - name: Record upstream hash and version
+        id: info
+        run: |
+          echo "upstream_head=$(git -C upstream rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          VERSION=$(date -u +%Y.%m.%d)
+          if git -C fork ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null; then
+            VERSION="$VERSION.$(date -u +%H%M)"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Translate with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: >-
+            --model claude-opus-5-5
+            --max-turns 80
+            --allowedTools "Bash,Read,Write,Edit,Glob,Grep"
+          prompt: |
+            You are doing the weekly English translation of the NVDA add-on Tienda para NVDA.
+            Two folders are checked out in ${{ github.workspace }}:
+            - upstream/ is the Spanish source from hxebolax/Tienda-para-NVDA. You may edit its Python files; they are never committed.
+            - fork/ is the English fork. Edit only fork/addon/locale/en/LC_MESSAGES/nvda.po there.
+            Do not commit, push, build, tag or release anything, and do not touch any other file in fork/. Later workflow steps do that.
+            polib, scons and gettext are installed.
+
+            1. Make hardcoded strings translatable, in upstream/ only.
+               a. Search every .py file under upstream/addon for user-facing text not wrapped in _(): text spoken with ui.message, message boxes, dialog titles and labels, progress-dialog messages, menu item names and help text, button labels, file dialog wildcards, list entries shown to the user, exception text that is shown to the user, and default message values in settings dictionaries (for example the "mensaje_..." keys in actualizadorRecursos.py). Skip log messages, exceptions that are only logged, internal identifiers, config specs, regular expressions, HTTP headers, comparisons against data values, docstrings and comments.
+               b. Wrap each one in _(). Turn f-strings into _("text {}").format(value) so the msgid is fixed. If the same text is compared against a menu label elsewhere, wrap the comparison too so they stay equal.
+               c. Reuse an msgid that already exists in fork/addon/locale/en/LC_MESSAGES/nvda.po wherever one fits, keeping newlines inside the string exactly as that msgid has them, so existing translations keep applying. Known examples: "Se actualizaron {} archivos.\n", "Idiomas: {}\n", "Documentación: {}\n" and "\nReinicie NVDA para aplicar todos los cambios.".
+               d. Put a "# Translators:" comment directly above each wrapped string, saying where it appears and what each {} means.
+               e. If a module lacks addonHandler.initTranslation(), add it inside the module's NVDA import block. Where that block has a fallback for running outside NVDA, define a fallback _ there that returns the text unchanged.
+               f. Run python3 -m py_compile on every edited file.
+               If upstream already wraps a string itself, use upstream's version.
+
+            2. In upstream/, run "scons pot" to produce TiendaNVDA.pot.
+
+            3. Merge into fork/addon/locale/en/LC_MESSAGES/nvda.po with polib. Keep the .pot's entries and order, the .po's existing header, and Language "en". Keep a translation only when its msgid matches exactly. New or changed msgids get an empty msgstr. Drop entries no longer in the .pot, and leave no obsolete or fuzzy entries. Count untranslated entries with polib's untranslated_entries().
+
+            4. Translate every untranslated entry from Spanish into natural English for NVDA screen reader add-on UI. Keep & accelerator keys, picking English ones that make sense and do not clash within the same dialog. Keep every placeholder exactly ({}, {0}, {name}, %s), keep the capitalisation style, add or remove no trailing punctuation, and keep NVDA, NV Access, NVDA.ES and Tienda untranslated. If a msgid starts or ends with a newline, the msgstr must too, and keep inner line breaks.
+               Then review existing translations for obvious defects and fix them: duplicated text, a literal backslash-n where a newline belongs, leftover Spanish, broken placeholders or wildcards, clear mistranslations, and "Addon" instead of "add-on".
+
+            5. Run msgfmt --check on the .po and fix any errors. Warnings about default header values can be ignored.
+
+            6. Write a plain-text report to ${{ runner.temp }}/report.md for the release notes. The maintainer is blind and uses a screen reader: no tables and nothing that only makes sense visually. Include how many strings were kept, added, removed, translated and fixed; each string step 1 made translatable, with its file and English translation; and each fixed string with its old and new text. If anything failed, say which step and what the error was.
+
+      - name: Check translation
+        id: check
+        run: |
+          PO=fork/addon/locale/en/LC_MESSAGES/nvda.po
+          msgfmt --check -o /dev/null "$PO"
+          python3 - "$PO" <<'EOF'
+          import sys, polib
+          po = polib.pofile(sys.argv[1])
+          missing = po.untranslated_entries()
+          if missing:
+              sys.exit(f"{len(missing)} strings are still untranslated, for example: {missing[0].msgid!r}")
+          EOF
+          python3 -m py_compile upstream/addon/globalPlugins/TiendaNVDA/*.py
+          if git -C fork diff --quiet -- addon/locale/en/LC_MESSAGES/nvda.po; then
+            echo "po_changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "po_changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build add-on
+        if: steps.check.outputs.po_changed == 'true' || inputs.force_release
+        id: build
+        working-directory: upstream
+        run: |
+          VERSION="${{ steps.info.outputs.version }}"
+          mkdir -p addon/locale/en/LC_MESSAGES
+          cp ../fork/addon/locale/en/LC_MESSAGES/nvda.po addon/locale/en/LC_MESSAGES/nvda.po
+          find addon -name __pycache__ -prune -exec rm -rf {} +
+          scons version="$VERSION"
+          FILE="TiendaNVDA-$VERSION.nvda-addon"
+          test -f "$FILE"
+          unzip -p "$FILE" manifest.ini | grep -qx "version = $VERSION"
+          unzip -p "$FILE" locale/en/LC_MESSAGES/nvda.mo > "$RUNNER_TEMP/en.mo"
+          msgunfmt "$RUNNER_TEMP/en.mo" | grep -q 'msgstr "Update add-on resources"'
+          echo "file=upstream/$FILE" >> "$GITHUB_OUTPUT"
+
+      - name: Commit translation
+        working-directory: fork
+        run: |
+          echo "${{ steps.info.outputs.upstream_head }}" > .github/upstream_head.txt
+          git add addon/locale/en/LC_MESSAGES/nvda.po .github/upstream_head.txt
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898296+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet -- addon/locale/en/LC_MESSAGES/nvda.po; then
+            git commit -m "chore: record upstream HEAD (no new strings to translate)"
+          else
+            git commit -m "chore: English translations [${{ steps.info.outputs.version }}] (upstream ${{ steps.info.outputs.upstream_head }})"
+          fi
+          git push
+
+      - name: Release
+        if: steps.build.outputs.file
+        working-directory: fork
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ steps.info.outputs.version }}"
+          FILE="${{ github.workspace }}/${{ steps.build.outputs.file }}"
+          {
+            echo "English translation of [Tienda-para-NVDA](https://github.com/hxebolax/Tienda-para-NVDA), translated by Claude. The build also makes some hardcoded upstream strings translatable."
+            echo
+            echo "**Upstream commit:** \`${{ steps.info.outputs.upstream_head }}\`"
+            echo "**Filename:** \`$(basename "$FILE")\`"
+            echo
+            if [ -s "$RUNNER_TEMP/report.md" ]; then cat "$RUNNER_TEMP/report.md"; fi
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$VERSION" "$FILE" \
+            --target "$(git rev-parse HEAD)" \
+            --title "Tienda-NVDA $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md"
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ -s "$RUNNER_TEMP/report.md" ]; then cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"; fi

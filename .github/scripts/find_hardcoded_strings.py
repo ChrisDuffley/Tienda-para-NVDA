@@ -7,7 +7,8 @@ Usage: find_hardcoded_strings.py <addon folder>
 Prints one line per candidate: file:line: 'text'. A candidate is a string
 literal, or the literal part of an f-string, that contains a word, is not
 already inside _(), ngettext() or pgettext(), is not a log call's argument,
-and is not a docstring. The list is deliberately wide: it includes config
+and is not a docstring. Single words count unless they look like an
+identifier. The list is deliberately wide: it includes config
 specs, regular expressions and identifiers, which a reviewer then rules out.
 """
 import ast
@@ -18,7 +19,12 @@ from pathlib import Path
 GETTEXT = {"_", "ngettext", "pgettext", "npgettext"}
 LOG_METHODS = {"debug", "info", "warning", "error", "exception", "critical", "log", "debugWarning"}
 WORD = re.compile(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ¿¡]{3}")
-IDENTIFIER = re.compile(r"[\w.\-/:]+")
+# A single token (no spaces) is skipped when it looks like an identifier, key,
+# path, URL, extension or header name: it starts with a lowercase letter, digit,
+# underscore, dot or slash, or it contains a digit, underscore, dot, slash,
+# colon or hyphen. Plain single words such as "Actualización" or "Panel" are
+# kept, because they can be dialog titles or labels.
+IDENTIFIER = re.compile(r"[a-z0-9_./][\w.\-/:]*|[\w.\-/:]*[\d_./:\-][\w.\-/:]*")
 
 
 def call_name(node):

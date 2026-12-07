@@ -691,7 +691,7 @@ Para gestionar los servidores es necesario que la Tienda este cerrada.""")
 			message=_("Guardar copia de seguridad de complementos"),
 			defaultDir=os.path.expanduser("~\\Documents"),
 			defaultFile="mis_complementos.json",
-			wildcard="Archivo JSON (*.json)|*.json",
+			wildcard=_("Archivo JSON (*.json)|*.json"),
 			style=wx.FD_SAVE | wx.FD_OVERWRITE_PROMPT
 		) as fileDialog:
 			if fileDialog.ShowModal() == wx.ID_CANCEL:
@@ -708,7 +708,7 @@ Para gestionar los servidores es necesario que la Tienda este cerrada.""")
 			self,
 			message=_("Seleccionar archivo de copia de seguridad"),
 			defaultDir=os.path.expanduser("~\\Documents"),
-			wildcard="Archivo JSON (*.json)|*.json",
+			wildcard=_("Archivo JSON (*.json)|*.json"),
 			style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST
 		) as fileDialog:
 			if fileDialog.ShowModal() == wx.ID_CANCEL:

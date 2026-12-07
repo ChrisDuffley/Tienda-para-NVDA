@@ -27,11 +27,15 @@ try:
 	from logHandler import log
 	import ui
 	import wx
+	addonHandler.initTranslation()
 	_EN_NVDA = True
 except ImportError:
 	_EN_NVDA = False
 	import logging
 	log = logging.getLogger(__name__)
+
+	def _(texto):
+		return texto
 
 
 class ActualizadorRecursos:
@@ -76,10 +80,10 @@ class ActualizadorRecursos:
 		# ── Notificaciones ──
 		"notificar_usuario": False,
 		"notificar_sin_cambios": False,
-		"mensaje_exito": "Recursos del complemento actualizados. Reinicie NVDA para aplicar todos los cambios.",
-		"mensaje_sin_cambios": "Los recursos ya están actualizados.",
-		"mensaje_error": "Error al actualizar los recursos del complemento.",
-		"mensaje_comprobando": "Comprobando actualizaciones de recursos...",
+		"mensaje_exito": _("Recursos del complemento actualizados. Reinicie NVDA para aplicar todos los cambios."),
+		"mensaje_sin_cambios": _("Los recursos ya están actualizados."),
+		"mensaje_error": _("Error al actualizar los recursos del complemento."),
+		"mensaje_comprobando": _("Comprobando actualizaciones de recursos..."),
 		"menuHerramientas": False,  # Integrar menú en Herramientas de NVDA
 		
 		# ── Callbacks del desarrollador ──
@@ -297,7 +301,7 @@ class ActualizadorRecursos:
 				return
 			
 			if not datos:
-				self._invocarCallback("callback_error", Exception("Descarga fallida"))
+				self._invocarCallback("callback_error", Exception(_("Descarga fallida")))
 				return
 			
 			# Extraer hash del recursos_info.json dentro del ZIP
@@ -615,7 +619,7 @@ class ActualizadorRecursos:
 				break
 		
 		if not url_descarga:
-			raise Exception("Paquete de recursos no encontrado en la release")
+			raise Exception(_("Paquete de recursos no encontrado en la release"))
 		
 		# Extraer hash del body de la release
 		hash_remoto = ""
@@ -851,7 +855,7 @@ class ActualizadorRecursos:
 			for item in menu_herramientas.GetMenuItems():
 				# Verificar si el item tiene un submenú y coincide con nuestro nombre
 				submenu = item.GetSubMenu()
-				if submenu and item.GetItemLabel() == "Actualizar recursos del complemento":
+				if submenu and item.GetItemLabel() == _("Actualizar recursos del complemento"):
 					submenu_actualizar = submenu
 					break
 			
@@ -860,8 +864,9 @@ class ActualizadorRecursos:
 				submenu_actualizar = wx.Menu()
 				menu_herramientas.AppendSubMenu(
 					submenu_actualizar,
-					"Actualizar recursos del complemento",
-					"Opciones para actualizar los recursos del complemento"
+					# Translators: Tools menu submenu that updates add-on translations and documentation.
+					_("Actualizar recursos del complemento"),
+					_("Opciones para actualizar los recursos del complemento")
 				)
 				log.info("ActualizadorRecursos: submenú 'Actualizar recursos' creado")
 			else:
@@ -873,7 +878,8 @@ class ActualizadorRecursos:
 			submenu_actualizar.Append(
 				item_id,
 				nombre_complemento,
-				f"Actualizar recursos de {nombre_complemento}"
+				# Translators: {} is the add-on name.
+				_("Actualizar recursos de {}").format(nombre_complemento)
 			)
 			
 			# Vincular el evento del menú al manejador
@@ -895,8 +901,9 @@ class ActualizadorRecursos:
 			
 			# Mostrar diálogo de progreso
 			self._dialogo_progreso = wx.ProgressDialog(
-				"Actualizando recursos",
-				"Preparando actualización...",
+				# Translators: title of the resource update progress dialog.
+				_("Actualizando recursos"),
+				_("Preparando actualización..."),
 				maximum=100,
 				parent=gui.mainFrame,
 				style=wx.PD_APP_MODAL | wx.PD_AUTO_HIDE | wx.PD_CAN_ABORT,
@@ -933,14 +940,15 @@ class ActualizadorRecursos:
 		try:
 			if etapa == "descargando" and total > 0:
 				porcentaje = int((descargados / total) * 100)
-				mensaje = f"Descargando recursos... {porcentaje}%"
+				# Translators: {} is the download percentage.
+				mensaje = _("Descargando recursos... {}%").format(porcentaje)
 				wx.CallAfter(self._actualizarDialogoProgreso, porcentaje, mensaje)
 			elif etapa == "instalando_idiomas":
-				wx.CallAfter(self._actualizarDialogoProgreso, -1, "Instalando traducciones...")
+				wx.CallAfter(self._actualizarDialogoProgreso, -1, _("Instalando traducciones..."))
 			elif etapa == "instalando_docs":
-				wx.CallAfter(self._actualizarDialogoProgreso, -1, "Instalando documentación...")
+				wx.CallAfter(self._actualizarDialogoProgreso, -1, _("Instalando documentación..."))
 			elif etapa == "comprobando":
-				wx.CallAfter(self._actualizarDialogoProgreso, -1, "Comprobando actualizaciones...")
+				wx.CallAfter(self._actualizarDialogoProgreso, -1, _("Comprobando actualizaciones..."))
 		except Exception as e:
 			log.warning(f"ActualizadorRecursos: error en callback de progreso: {e}")
 	
@@ -978,32 +986,33 @@ class ActualizadorRecursos:
 					# Actualizaciones instaladas
 					idiomas = resultado.get("idiomas", [])
 					docs = resultado.get("docs", [])
-					mensaje = f"Se actualizaron {resultado['instalados']} archivos.\n"
+					# Translators: {} is the number of updated files.
+					mensaje = _("Se actualizaron {} archivos.\n").format(resultado['instalados'])
 					if idiomas:
-						mensaje += f"Idiomas: {', '.join(idiomas)}\n"
+						mensaje += _("Idiomas: {}\n").format(', '.join(idiomas))
 					if docs:
-						mensaje += f"Documentación: {', '.join(docs)}\n"
-					mensaje += "\nReinicie NVDA para aplicar todos los cambios."
+						mensaje += _("Documentación: {}\n").format(', '.join(docs))
+					mensaje += _("\nReinicie NVDA para aplicar todos los cambios.")
 					
 					wx.CallAfter(
 						gui.messageBox,
 						mensaje,
-						"Actualización completada",
+						_("Actualización completada"),
 						wx.OK | wx.ICON_INFORMATION,
 					)
 				else:
 					# Sin cambios
 					wx.CallAfter(
 						gui.messageBox,
-						"Los recursos ya están actualizados.",
-						"Sin cambios",
+						_("Los recursos ya están actualizados."),
+						_("Sin cambios"),
 						wx.OK | wx.ICON_INFORMATION,
 					)
 			else:
 				wx.CallAfter(
 					gui.messageBox,
-					"No se encontraron actualizaciones o hubo un error de conexión.",
-					"Actualización",
+					_("No se encontraron actualizaciones o hubo un error de conexión."),
+					_("Actualización"),
 					wx.OK | wx.ICON_INFORMATION,
 				)
 		except Exception as e:
@@ -1028,8 +1037,9 @@ class ActualizadorRecursos:
 			
 			wx.CallAfter(
 				gui.messageBox,
-				f"Error al actualizar recursos:\n\n{mensaje_error}",
-				"Error de actualización",
+				# Translators: {} is the error message.
+				_("Error al actualizar recursos:\n\n{}").format(mensaje_error),
+				_("Error de actualización"),
 				wx.OK | wx.ICON_ERROR,
 			)
 		except Exception as e:

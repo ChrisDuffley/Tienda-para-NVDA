@@ -219,7 +219,8 @@ class ActualizacionDialogo(wx.Dialog):
 				success = red.download_file(url, fichero, timeout=self.seconds, progress_callback=_progress)
 
 				if not success:
-					self.fallos.append(f"{nombre}: Error de descarga")
+					# Translators: {} is the add-on name.
+					self.fallos.append(_("{}: Error de descarga").format(nombre))
 					wx.CallAfter(self.progressTotal.SetValue, idx + 1)
 					continue
 

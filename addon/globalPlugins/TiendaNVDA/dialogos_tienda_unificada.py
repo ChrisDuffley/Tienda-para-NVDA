@@ -336,10 +336,10 @@ class TiendaUnificadaApp(wx.Dialog):
 		installedDict = AddonManager.getInstalledAddonsDict()
 		if fuente == "nvda_es":
 			indicator = self._getIndicatorES(addon, installedDict)
-			source_label = "[ES] Tienda NVDA.ES"
+			source_label = _("[ES] Tienda NVDA.ES")
 		else:
 			indicator = AddonManager.getAddonStatusIndicator(addon.addonId, addon.addonVersionName, ".".join(map(str, addon.minNVDAVersion)), ".".join(map(str, addon.lastTestedVersion)), installedDict=installedDict)
-			source_label = "[OF] Tienda Oficial NVDA"
+			source_label = _("[OF] Tienda Oficial NVDA")
 		explanation = AddonManager.getIndicatorExplanation(indicator)
 		ui.message(_("Indicador: {indicator}\nFuente: {source}\n{explanation}").format(indicator=indicator if indicator else _("Sin indicador"), source=source_label, explanation=explanation))
 

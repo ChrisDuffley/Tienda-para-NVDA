@@ -52,7 +52,17 @@ jobs:
       - name: Record upstream hash and version
         id: info
         run: |
-          echo "upstream_head=$(git -C upstream rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          UPSTREAM_HEAD=$(git -C upstream rev-parse HEAD)
+          echo "upstream_head=$UPSTREAM_HEAD" >> "$GITHUB_OUTPUT"
+          # Do nothing unless upstream moved since the last run, or a release
+          # was forced by hand.
+          STORED=$(cat fork/.github/upstream_head.txt 2>/dev/null || true)
+          if [ "$UPSTREAM_HEAD" != "$STORED" ] || [ "${{ inputs.force_release }}" = "true" ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            echo "Upstream is still at $UPSTREAM_HEAD, already processed. Nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
           VERSION=$(date -u +%Y.%m.%d)
           if git -C fork ls-remote --exit-code --tags origin "refs/tags/$VERSION" >/dev/null; then
             VERSION="$VERSION.$(date -u +%H%M)"
@@ -60,9 +70,11 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: List text not marked for translation
+        if: steps.info.outputs.proceed == 'true'
         run: python3 -I fork/.github/scripts/find_hardcoded_strings.py upstream/addon > "$RUNNER_TEMP/candidates.txt"
 
       - name: Translate with Claude
+        if: steps.info.outputs.proceed == 'true'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -103,9 +115,11 @@ jobs:
       # The add-on downloads upstream's translations on every NVDA start.
       # Upstream ships its own English, which would replace this fork's.
       - name: Keep the resource updater from replacing English
+        if: steps.info.outputs.proceed == 'true'
         run: python3 -I fork/.github/scripts/keep_fork_english.py upstream/addon/globalPlugins/TiendaNVDA
 
       - name: Check translation
+        if: steps.info.outputs.proceed == 'true'
         id: check
         run: |
           PO=fork/addon/locale/en/LC_MESSAGES/nvda.po
@@ -125,7 +139,7 @@ jobs:
           fi
 
       - name: Build add-on
-        if: steps.check.outputs.po_changed == 'true' || inputs.force_release
+        if: steps.info.outputs.proceed == 'true' && (steps.check.outputs.po_changed == 'true' || inputs.force_release)
         id: build
         working-directory: upstream
         run: |
@@ -142,6 +156,7 @@ jobs:
           echo "file=upstream/$FILE" >> "$GITHUB_OUTPUT"
 
       - name: Commit translation
+        if: steps.info.outputs.proceed == 'true'
         working-directory: fork
         run: |
           echo "${{ steps.info.outputs.upstream_head }}" > .github/upstream_head.txt
@@ -181,7 +196,7 @@ jobs:
             --notes-file "$RUNNER_TEMP/notes.md"
 
       - name: Summary
-        if: always()
+        if: always() && steps.info.outputs.proceed == 'true'
         run: |
           if [ -s "$RUNNER_TEMP/report.md" ]; then cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
           {

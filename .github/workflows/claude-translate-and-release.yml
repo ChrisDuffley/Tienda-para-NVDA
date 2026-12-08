@@ -100,6 +100,11 @@ jobs:
 
             6. Write a plain-text report to ${{ runner.temp }}/report.md for the release notes. The maintainer is blind and uses a screen reader: no tables and nothing that only makes sense visually. Include how many strings were kept, added, removed, translated and fixed; each string step 1 made translatable, with its file and English translation; each candidate step 1 left unmarked, grouped by reason, with one short sentence saying why users never see that group; and each fixed string with its old and new text. If anything failed, say which step and what the error was.
 
+      # The add-on downloads upstream's translations on every NVDA start.
+      # Upstream ships its own English, which would replace this fork's.
+      - name: Keep the resource updater from replacing English
+        run: python3 -I fork/.github/scripts/keep_fork_english.py upstream/addon/globalPlugins/TiendaNVDA
+
       - name: Check translation
         id: check
         run: |

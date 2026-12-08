@@ -37,7 +37,7 @@ msgstr "&Delete"
 #: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:52
 #: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:117
 #: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:190
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:362
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:363
 msgid "&Cerrar"
 msgstr "&Close"
 
@@ -396,8 +396,8 @@ msgstr ""
 msgid "Guardar copia de seguridad de complementos"
 msgstr "Save add-on backup"
 
-#. Translators: File type filter in the dialog for saving an add-on backup
-#. Translators: File type filter in the dialog for opening an add-on backup
+#. Translators: File type filter in the backup save and open dialogs. Keep
+#. "|*.json" unchanged.
 #: addon/globalPlugins/TiendaNVDA/__init__.py:695
 #: addon/globalPlugins/TiendaNVDA/__init__.py:713
 msgid "Archivo JSON (*.json)|*.json"
@@ -466,7 +466,7 @@ msgstr ""
 "Operation carried out successfully. Some changes require restarting NVDA."
 
 #: addon/globalPlugins/TiendaNVDA/dialogos_comunes.py:100
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:317
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:318
 msgid ""
 "Se han realizado cambios en los complementos que requieren reiniciar NVDA "
 "para surtir efecto. ¿Desea reiniciar ahora?"
@@ -475,7 +475,7 @@ msgstr ""
 "effect. Do you want to restart now?"
 
 #: addon/globalPlugins/TiendaNVDA/dialogos_comunes.py:101
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:318
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:319
 msgid "Reiniciar NVDA"
 msgstr "Restart NVDA"
 
@@ -574,12 +574,12 @@ msgid "Actualizaciones disponibles"
 msgstr "Updates available"
 
 #: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:114
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:354
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:355
 msgid "&Seleccionar todo"
 msgstr "&Select all"
 
 #: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:115
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:355
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:356
 msgid "&Deseleccionar todo"
 msgstr "&Deselect all"
 
@@ -620,78 +620,78 @@ msgstr "&Restart NVDA"
 msgid "Descargando: {}"
 msgstr "Downloading: {}"
 
-#. Translators: Entry in the list of failures after updating add-ons. {} is
-#. the add-on name
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:223
+#. Translators: Entry in the failures list of the update summary.
+#. {} is the add-on name.
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:224
 msgid "{}: Error de descarga"
 msgstr "{}: Download error"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:252
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:253
 msgid "Instalando: {}"
 msgstr "Installing: {}"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:270
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:271
 msgid "RESUMEN DE OPERACIÓN:\n"
 msgstr "OPERATION SUMMARY:\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:273
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:274
 msgid "Instalados con éxito ({}):\n"
 msgstr "Successfully installed ({}):\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:279
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:280
 msgid "Errores/Fallos ({}):\n"
 msgstr "Errors/Failures ({}):\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:288
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:289
 msgid "No se procesó ningún complemento."
 msgstr "No add-on was processed."
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:294
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:295
 msgid "Operación completada. Reinicie NVDA para aplicar cambios."
 msgstr "Operation completed. Restart NVDA to apply changes."
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:329
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:330
 msgid "Restaurar desde Backup"
 msgstr "Restore from Backup"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:339
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:340
 msgid "&Seleccione complementos a restaurar:"
 msgstr "Select add-ons to &restore:"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:345
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:346
 msgid "&Información de la versión encontrada:"
 msgstr "&Version information found:"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:361
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:362
 msgid "&Instalar seleccionados"
 msgstr "&Install selected"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:377
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:378
 msgid "Buscando mejores versiones en los servidores..."
 msgstr "Looking for better versions on the servers..."
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:411
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:412
 msgid "Búsqueda de backup finalizada."
 msgstr "Backup search completed."
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:414
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:415
 msgid "Error al procesar el backup"
 msgstr "Error processing backup"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:424
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:425
 msgid "(No encontrado en servidores)"
 msgstr "(Not found on servers)"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:437
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:438
 msgid "Este complemento no se ha encontrado en los servidores actuales."
 msgstr "This add-on has not been found on the current servers."
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:440
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:441
 msgid "FUENTE: NVDA.ES\n"
 msgstr "SOURCE: NVDA.ES\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:442
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:452
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:443
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:453
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:206
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:220
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:256
@@ -703,8 +703,8 @@ msgstr "SOURCE: NVDA.ES\n"
 msgid "Nombre: {}\n"
 msgstr "Name: {}\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:443
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:453
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:444
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:454
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:207
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:221
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:257
@@ -715,51 +715,51 @@ msgstr "Name: {}\n"
 msgid "ID: {}\n"
 msgstr "ID: {}\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:444
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:454
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:445
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:455
 msgid "Versión disponible: {}\n"
 msgstr "Available version: {}\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:445
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:446
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:208
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_es.py:294
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_es.py:353
 msgid "Autor: {}\n"
 msgstr "Author: {}\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:446
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:456
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:447
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:457
 msgid "Descripción:"
 msgstr "Description:"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:448
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:458
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:449
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:459
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:213
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:228
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_oficial.py:184
 msgid "Sin descripción."
 msgstr "No description."
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:450
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:451
 msgid "FUENTE: TIENDA OFICIAL\n"
 msgstr "SOURCE: OFFICIAL STORE\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:455
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:456
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:222
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_oficial.py:177
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_oficial.py:212
 msgid "Editor: {}\n"
 msgstr "Publisher: {}\n"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:473
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:474
 msgid "Seleccione al menos un complemento."
 msgstr "Select at least one add-on."
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:473
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:474
 msgid "Aviso"
 msgstr "Notice"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:500
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:501
 #, python-format
 msgid ""
 "Los siguientes complementos no son compatibles:\n"
@@ -774,117 +774,124 @@ msgstr ""
 "\n"
 "Do you want to try installing them anyway?"
 
-#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:501
+#: addon/globalPlugins/TiendaNVDA/dialogos_actualizaciones.py:502
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:374
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_es.py:446
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_oficial.py:288
 msgid "Advertencia"
 msgstr "Warning"
 
-#. Translators: Message spoken when the add-on resources (translations and
-#. documentation) were updated
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:84
+#. Translators: Message spoken when the add-on's translations and
+#. documentation have been updated.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:85
 msgid ""
 "Recursos del complemento actualizados. Reinicie NVDA para aplicar todos los "
 "cambios."
 msgstr "Add-on resources updated. Restart NVDA to apply all changes."
 
-#. Translators: Message spoken when the add-on resources are already up to
-#. date
-#. Translators: Message shown when the add-on resources are already up to date
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:86
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1023
+#. Translators: Message spoken when the add-on's translations and
+#. documentation are already up to date.
+#. Translators: Message shown when the add-on resources are already up to
+#. date.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:87
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1029
 msgid "Los recursos ya están actualizados."
 msgstr "Resources are already up to date."
 
-#. Translators: Message spoken when updating the add-on resources failed
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:88
+#. Translators: Message spoken when updating the add-on's translations and
+#. documentation fails.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:89
 msgid "Error al actualizar los recursos del complemento."
 msgstr "Error updating add-on resources."
 
-#. Translators: Message spoken while checking for add-on resource updates
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:90
+#. Translators: Message spoken while checking for updates to the add-on's
+#. translations and documentation.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:91
 msgid "Comprobando actualizaciones de recursos..."
 msgstr "Checking for resource updates..."
 
-#. Translators: Error shown in a message box when downloading the add-on
-#. resources failed
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:309
+#. Translators: Error shown in the resource update error message box when the
+#. download fails.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:310
 msgid "Descarga fallida"
 msgstr "Download failed"
 
 #. Translators: Name of the submenu in the NVDA Tools menu for updating add-on
-#. resources
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:864
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:874
+#. resources (translations and documentation).
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:865
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:875
 msgid "Actualizar recursos del complemento"
 msgstr "Update add-on resources"
 
-#. Translators: Help text of the submenu in the NVDA Tools menu for updating
-#. add-on resources
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:876
+#. Translators: Help text of the "Update add-on resources" submenu in the NVDA
+#. Tools menu.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:877
 msgid "Opciones para actualizar los recursos del complemento"
 msgstr "Options for updating add-on resources"
 
-#. Translators: Help text of a menu item that updates the resources of an add-
-#. on. {} is the add-on name
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:889
+#. Translators: Help text of an add-on's item in the "Update add-on resources"
+#. submenu.
+#. {} is the add-on name.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:891
 msgid "Actualizar recursos de {}"
 msgstr "Update resources for {}"
 
 #. Translators: Title of the progress dialog shown while updating add-on
-#. resources
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:912
+#. resources.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:914
 msgid "Actualizando recursos"
 msgstr "Updating resources"
 
-#. Translators: Initial message of the progress dialog shown while updating
-#. add-on resources
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:914
+#. Translators: Initial message of the resource update progress dialog.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:916
 msgid "Preparando actualización..."
 msgstr "Preparing update..."
 
-#. Translators: Progress message while downloading add-on resources. {} is the
-#. percentage downloaded
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:952
+#. Translators: Progress message while downloading add-on resources.
+#. {} is the percentage downloaded.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:955
 msgid "Descargando recursos... {}%"
 msgstr "Downloading resources... {}%"
 
-#. Translators: Progress message while installing add-on translations
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:956
+#. Translators: Progress message while installing updated translations.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:959
 msgid "Instalando traducciones..."
 msgstr "Installing translations..."
 
-#. Translators: Progress message while installing add-on documentation
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:959
+#. Translators: Progress message while installing updated documentation.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:962
 msgid "Instalando documentación..."
 msgstr "Installing documentation..."
 
-#. Translators: Progress message while checking for add-on resource updates
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:962
+#. Translators: Progress message while checking for resource updates.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:965
 msgid "Comprobando actualizaciones..."
 msgstr "Checking for updates..."
 
 #. Translators: First line of the message shown after updating add-on
-#. resources. {} is the number of files updated
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1001
+#. resources.
+#. {} is the number of files updated.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1005
 msgid "Se actualizaron {} archivos.\n"
 msgstr "{} files updated.\n"
 
-#. Translators: Line of the resource update message. {} is a comma-separated
-#. list of updated language codes
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1004
+#. Translators: Line of the resource update message listing the updated
+#. languages.
+#. {} is a comma-separated list of language codes.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1009
 msgid "Idiomas: {}\n"
 msgstr "Languages: {}\n"
 
-#. Translators: Line of the resource update message. {} is a comma-separated
-#. list of language codes whose documentation was updated
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1007
+#. Translators: Line of the resource update message listing the updated
+#. documentation.
+#. {} is a comma-separated list of documentation languages.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1013
 msgid "Documentación: {}\n"
 msgstr "Documentation: {}\n"
 
-#. Translators: Last line of the message shown after updating add-on resources
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1009
+#. Translators: Last line of the resource update message, asking the user to
+#. restart NVDA.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1015
 msgid ""
 "\n"
 "Reinicie NVDA para aplicar todos los cambios."
@@ -893,32 +900,32 @@ msgstr ""
 "Restart NVDA to apply all changes."
 
 #. Translators: Title of the message box shown after add-on resources were
-#. updated
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1015
+#. updated.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1021
 msgid "Actualización completada"
 msgstr "Update complete"
 
-#. Translators: Title of the message box shown when the add-on resources are
-#. already up to date
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1025
+#. Translators: Title of the message box shown when there were no resource
+#. changes.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1031
 msgid "Sin cambios"
 msgstr "No changes"
 
 #. Translators: Message shown when no resource updates were found or the
-#. connection failed
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1032
+#. connection failed.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1038
 msgid "No se encontraron actualizaciones o hubo un error de conexión."
 msgstr "No updates were found, or there was a connection error."
 
 #. Translators: Title of the message box shown when no resource updates were
-#. found
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1034
+#. found.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1040
 msgid "Actualización"
 msgstr "Update"
 
-#. Translators: Message shown when updating add-on resources failed. {} is the
-#. error description
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1060
+#. Translators: Message shown when updating add-on resources fails.
+#. {} is the error description.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1067
 msgid ""
 "Error al actualizar recursos:\n"
 "\n"
@@ -929,8 +936,8 @@ msgstr ""
 "{}"
 
 #. Translators: Title of the message box shown when updating add-on resources
-#. failed
-#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1062
+#. fails.
+#: addon/globalPlugins/TiendaNVDA/actualizadorRecursos.py:1069
 msgid "Error de actualización"
 msgstr "Update error"
 
@@ -1146,14 +1153,14 @@ msgstr "&Manage installed"
 msgid "Complemento {} de {}"
 msgstr "Add-on {} of {}"
 
-#. Translators: Source label announced with the status indicator of an add-on
-#. from the NVDA.ES store
+#. Translators: Source of an add-on, spoken in the unified store's indicator
+#. message.
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:340
 msgid "[ES] Tienda NVDA.ES"
 msgstr "[ES] NVDA.ES Store"
 
-#. Translators: Source label announced with the status indicator of an add-on
-#. from the official NVDA store
+#. Translators: Source of an add-on, spoken in the unified store's indicator
+#. message.
 #: addon/globalPlugins/TiendaNVDA/dialogos_tienda_unificada.py:344
 msgid "[OF] Tienda Oficial NVDA"
 msgstr "[OF] NVDA Official Store"
